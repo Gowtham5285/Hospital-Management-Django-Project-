@@ -1,0 +1,133 @@
+/* ==========================
+   Global – Medical UI
+========================== */
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #eef2f6;
+    margin: 0;
+    padding: 24px;
+    color: #2c3e50;
+}
+
+h2 {
+    margin-bottom: 14px;
+    color: #0f4c75;
+    font-size: 22px;
+}
+
+h3 {
+    margin-top: 26px;
+    margin-bottom: 12px;
+    color: #34495e;
+    font-size: 16px;
+}
+
+/* ==========================
+   Buttons
+========================== */
+button {
+    padding: 8px 14px;
+    font-size: 14px;
+    background-color: #0f4c75;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0b3c5d;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Logout – destructive */
+button[onclick="logout()"] {
+    background-color: #c0392b;
+    float: right;
+}
+
+button[onclick="logout()"]:hover {
+    background-color: #a93226;
+}
+
+/* ==========================
+   Table – Appointments
+========================== */
+table {
+    width: 100%;
+    max-width: 900px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1px solid #dbe3ea;
+}
+
+th {
+    background-color: #0f4c75;
+    color: #ffffff;
+    text-align: left;
+    font-weight: 500;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #e1e7ec;
+    font-size: 14px;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fbfc;
+}
+
+tr:hover {
+    background-color: #eef6fb;
+}
+
+/* ==========================
+   Action Buttons (Cancel)
+========================== */
+td button {
+    background-color: #e74c3c;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 4px;
+}
+
+td button:hover {
+    background-color: #c0392b;
+}
+
+/* ==========================
+   Empty State
+========================== */
+tbody:empty::after {
+    content: "No appointments scheduled.";
+    display: block;
+    padding: 16px;
+    text-align: center;
+    color: #7f8c8d;
+}
+
+/* ==========================
+   Responsive
+========================== */
+@media (max-width: 768px) {
+    body {
+        padding: 14px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    button[onclick="logout()"] {
+        float: none;
+    }
+}

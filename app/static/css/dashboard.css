@@ -1,0 +1,143 @@
+/* -------------------------------
+   Global
+-------------------------------- */
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 24px;
+    color: #333;
+}
+
+h2 {
+    margin-bottom: 12px;
+}
+
+h3 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+/* -------------------------------
+   Buttons
+-------------------------------- */
+button {
+    padding: 8px 14px;
+    font-size: 14px;
+    background-color: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #135ba1;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Logout button */
+button[onclick="logout()"] {
+    float: right;
+    background-color: #d32f2f;
+}
+
+button[onclick="logout()"]:hover {
+    background-color: #b71c1c;
+}
+
+/* -------------------------------
+   Patient Actions
+-------------------------------- */
+.patient-actions {
+    margin-top: 16px;
+    padding: 16px;
+    background-color: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    max-width: 420px;
+}
+
+/* -------------------------------
+   Notifications
+-------------------------------- */
+#notifications {
+    max-width: 700px;
+}
+
+.notification {
+    background-color: #fff8e1;
+    border-left: 5px solid #ffb300;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* -------------------------------
+   Table (Appointments)
+-------------------------------- */
+table {
+    width: 100%;
+    max-width: 900px;
+    border-collapse: collapse;
+    background-color: #fff;
+}
+
+th {
+    background-color: #1976d2;
+    color: #fff;
+    font-weight: 500;
+    text-align: left;
+}
+
+th, td {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #eef3f8;
+}
+
+/* -------------------------------
+   Status Highlight
+-------------------------------- */
+td:last-child {
+    font-weight: 600;
+}
+
+td:last-child::before {
+    content: "• ";
+}
+
+/* -------------------------------
+   Responsive
+-------------------------------- */
+@media (max-width: 768px) {
+    body {
+        padding: 14px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    button {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    button[onclick="logout()"] {
+        float: none;
+        margin-bottom: 16px;
+    }
+}

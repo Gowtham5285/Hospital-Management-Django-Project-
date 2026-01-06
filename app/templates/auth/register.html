@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+
+<div class="card">
+  <h2>Create Account</h2>
+
+  <div id="error" class="error"></div>
+
+  <input id="username" placeholder="Username">
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <select id="role">
+    <option value="">Select Role</option>
+    <option value="patient">Patient</option>
+    <option value="doctor">Doctor</option>
+  </select>
+
+  <button onclick="register()">Register</button>
+
+  <p class="link">
+    Already have an account?
+    <a href="/">Login</a>
+  </p>
+</div>
+
+<script src="{% static 'js/auth.js' %}"></script>
+</body>
+</html>

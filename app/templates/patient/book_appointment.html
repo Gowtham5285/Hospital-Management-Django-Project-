@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="{% static 'css/book.css' %}">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <div class="header">
+            <h1>Patient Portal</h1>
+            <button class="back" onclick="location.href='/patient/dashboard/'">← Back to Dashboard</button>
+        </div>
+
+        <div class="layout">
+
+            <!-- LEFT -->
+            <div class="card">
+                <h2>Book Appointment</h2>
+
+                <form id="bookForm">
+                    <div class="field">
+                        <label>Doctor</label>
+                        <select id="doctor_id" required>
+                            <option value="">Loading doctors...</option>
+                        </select>
+                    </div>
+
+
+                    <div class="field">
+                        <label>Date</label>
+                        <input id="date" type="date" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Time</label>
+                        <input id="time" type="time" required>
+                    </div>
+
+                    <button class="btn">Confirm Appointment</button>
+                </form>
+
+                <div id="msg" class="message"></div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="info">
+                <h3>Booking Guidelines</h3>
+                <p>
+                    • You can book a maximum of <strong>3 consecutive days</strong> in a week.<br>
+                    • Appointments cannot be booked in the past.<br>
+                    • If a slot is unavailable, choose a different time.<br>
+                    • Doctors may cancel appointments if unavailable.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    loadDoctors();
+    document.getElementById("bookForm").addEventListener("submit", bookAppointment);
+});
+
+/* ======================
+   LOAD DOCTORS
+====================== */
+function loadDoctors() {
+    const token = localStorage.getItem("access");
+
+    fetch("/api/doctors/", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    })
+    .then(res => {
+        if (!res.ok) throw new Error();
+        return res.json();
+    })
+    .then(data => {
+        const select = document.getElementById("doctor_id");
+        select.innerHTML = `<option value="">Select Doctor</option>`;
+
+        data.forEach(d => {
+            const opt = document.createElement("option");
+            opt.value = d.id;
+            opt.textContent = `${d.name} (${d.specialization})`;
+            select.appendChild(opt);
+        });
+    })
+    .catch(() => {
+        alert("Session expired. Login again.");
+        window.location.href = "/login/";
+    });
+}
+
+/* ======================
+   BOOK APPOINTMENT
+====================== */
+function bookAppointment(e) {
+    e.preventDefault();
+
+    const token = localStorage.getItem("access");
+    const doctor_id = document.getElementById("doctor_id").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const msg = document.getElementById("msg");
+
+    msg.innerText = "Booking appointment...";
+    msg.style.color = "#555";
+
+    fetch("/api/patient/book/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ doctor_id, date, time })
+    })
+    .then(res => res.json().then(data => ({ ok: res.ok, data })))
+    .then(({ ok, data }) => {
+        if (ok) {
+            msg.innerText = "✅ Appointment booked successfully";
+            msg.style.color = "green";
+            document.getElementById("bookForm").reset();
+        } else {
+            msg.innerText = data.error;
+            msg.style.color = "red";
+        }
+    })
+    .catch(() => {
+        msg.innerText = "❌ Server error";
+        msg.style.color = "red";
+    });
+}
+</script>
+
+
+</body>
+
+</html>

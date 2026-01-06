@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/doctor_dashboard.css' %}">
+</head>
+<body>
+
+<h2>Doctor Dashboard</h2>
+
+<button onclick="logout()">Logout</button>
+
+<h3>Appointments</h3>
+
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="appointments-body">
+        <!-- Appointments will be injected here -->
+    </tbody>
+</table>
+
+<script src="{% static 'js/doctor.js' %}"></script>
+</body>
+</html>
